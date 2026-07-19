@@ -58,8 +58,13 @@ echo "  ✅ 编译成功: $APP_PATH"
 echo "=== [5/6] macdeployqt 注入 Qt 框架 ==="
 "$MACDEPLOYQT" "$APP_PATH" -qmldir="$PROJECT_DIR/app"
 
-# 步骤 6: 生成 DMG
-echo "=== [6/6] 创建 DMG ==="
+# 步骤 6: ad-hoc 签名（macdeployqt 修改 install name 后签名失效，需重签）
+echo "=== [6/7] ad-hoc 代码签名 ==="
+codesign --force --deep --sign - "$APP_PATH"
+echo "  ✅ 签名完成: $APP_PATH"
+
+# 步骤 7: 生成 DMG
+echo "=== [7/7] 创建 DMG ==="
 DMG_TMP="${BUILD_DIR}/dmg-tmp"
 mkdir -p "$DMG_TMP"
 cp -R "$APP_PATH" "$DMG_TMP/"
