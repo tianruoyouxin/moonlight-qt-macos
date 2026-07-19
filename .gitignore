@@ -52,3 +52,9 @@ update/
 
 # Untracked submodule build artifacts (built locally)
 third-party/
+
+# Build outputs
+build-release/
+
+# Build tools (cryptodome etc)
+.build-tools/
