@@ -47,6 +47,8 @@
 | `app/gui/PcView.qml` | 电脑圆形头像统一蓝色（`#5BA3E6`）；背景图默认关闭；纯色背景（`#1e2022`） |
 | `app/gui/SettingsView.qml` | 整体主题色从粉红改为蓝色；移除背景图叠加层；纯色背景 |
 | `app/gui/AppView.qml` | 背景图默认关闭（`useBackgroundImage: false`） |
+| `app/settings/streamingpreferences.cpp` | 视频比特率默认值改为 **120 Mbps**；远程桌面鼠标优化默认开启；交换 Alt/Win 默认开启；捕获窗口快捷键默认设为「总是」；macOS 默认全屏模式改为独占全屏 |
+| `app/gui/SettingsView.qml` | 显示模式 ComboBox 移除「无边框窗口」选项 |
 
 ---
 
@@ -131,64 +133,8 @@
 
 ---
 
-## 三、继承自 qiin2333 v6.1.1.Mic 的基础增强
 
-以下功能继承自上游 fork，本分支未做改动。
-
-### 3.1 快捷键与输入
-
-| 功能 | 说明 | 贡献者 |
-|---|---|---|
-| **Swap Alt & Win keys** | 交换 Alt 和 Win 键码，适配 macOS 键盘布局 | qiin2333 |
-| **Show local cursor（`Ctrl+Alt+Shift+C`）** | 显示/隐藏本地鼠标指针 | Yundi339 |
-| **串流时禁用输入法** | 窗口聚焦时 `SDL_StopTextInput()` 防止 IME 弹窗 | Qian23333 |
-
-### 3.2 远程桌面增强
-
-| 功能 | 说明 |
-|---|---|
-| **自定义远程分辨率/帧率** | 串流使用独立分辨率帧率，与显示器解耦，适合不同尺寸的远程桌面 |
-| **实时带宽计算器** | 显示当前网络带宽使用情况 |
-| **性能覆盖层** | 显示渲染时间等统计 |
-
-### 3.3 视频增强
-
-| 功能 | 说明 |
-|---|---|
-| **Video AI Enhancement** | 利用 GPU 的 AI 超分能力提升清晰度（AMD/NVIDIA/Intel/macOS） |
-| **Stretch presentation** | 忽略长宽比，适配特殊显示器 |
-
-### 3.4 音频
-
-| 功能 | 说明 |
-|---|---|
-| **麦克风重定向** | 将 macOS 麦克风音频发送到 Windows 主机 |
-| **持久化配对名** | 多台电脑场景下配对名称持久保存 |
-
----
-
-## 四、各版本功能对比一览
-
-| 功能 | moonlight-stream v6.1.0 | qiin2333 v6.1.1.Mic | **本分支** |
-|---|---|---|---|
-| `Cmd→Ctrl` 快捷键映射 | ✗ | ✗ | **✓** |
-| macOS 系统键拦截（Cmd+Tab/Q） | ✗ | ✗ | **✓** |
-| Accessibility 权限引导 | ✗ | ✗ | **✓** |
-| 睡眠唤醒后捕获恢复 | ✗ | ✗ | **✓** |
-| 远程剪贴板快捷键映射 | ✗ | ✗ | **✓** |
-| Swap Alt & Win keys | ✗ | ✓ | ✓ |
-| Show local cursor | ✗ | ✓ | ✓ |
-| 禁用输入法 | ✗ | ✓ | ✓ |
-| 自定义远程分辨率 | ✗ | ✓ | ✓ |
-| 麦克风重定向 | ✗ | ✓ | ✓ |
-| Video AI Enhancement | ✗ | ✓ | ✓ |
-| 实时带宽显示 | ✗ | ✓ | ✓ |
-| GitHub Actions CI | ✗ | ✓ | ✓ |
-| UI 美化（主题色/圆形头像） | ✗ | ✓ | ✓（蓝色改版） |
-
----
-
-## 五、构建与使用
+## 三、构建与使用
 
 ```bash
 # 克隆后初始化子模块
@@ -204,7 +150,7 @@ make release
 
 ---
 
-## 六、致谢
+## 四、致谢
 
 - [moonlight-stream/moonlight-qt](https://github.com/moonlight-stream/moonlight-qt) — 上游项目
 - [qiin2333/moonlight-qt](https://github.com/qiin2333/moonlight-qt) — 本分支基础 fork
