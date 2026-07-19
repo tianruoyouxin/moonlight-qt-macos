@@ -1,0 +1,54 @@
+# Qt Creator user settings
+*.pro.user
+*.pro.user.*
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Build directories
+build/
+release/
+debug/
+
+# Generated Makefiles (qmake output)
+Makefile
+Makefile.Debug
+Makefile.Release
+object_script.*
+
+# Static libraries (built from submodules)
+*.a
+*.lib
+
+# Object files
+*.o
+*.obj
+
+# macOS
+.DS_Store
+*.dmg
+
+# Windows
+*.exe
+*.dll
+*.pdb
+*.exp
+
+# OS generated
+Thumbs.db
+
+# Translation binary files
+*.qm
+
+# Qt Creator / QBS
+.qbs/
+
+# Separate update workspace
+update/
+
+# Untracked submodule build artifacts (built locally)
+third-party/
