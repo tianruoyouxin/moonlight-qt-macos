@@ -118,7 +118,7 @@ void StreamingPreferences::reload()
     int defaultVer = settings.value(SER_DEFAULTVER, 0).toInt();
 
 #ifdef Q_OS_DARWIN
-    recommendedFullScreenMode = WindowMode::WM_FULLSCREEN_DESKTOP;
+    recommendedFullScreenMode = WindowMode::WM_FULLSCREEN;
 #else
     // Wayland doesn't support modesetting, so use fullscreen desktop mode.
     if (WMUtils::isRunningWayland()) {

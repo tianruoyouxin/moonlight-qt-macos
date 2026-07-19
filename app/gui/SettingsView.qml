@@ -811,11 +811,6 @@ Flickable {
                                      })
 
                         model.append({
-                                         text: qsTr("Borderless windowed"),
-                                         val: StreamingPreferences.WM_FULLSCREEN_DESKTOP
-                                     })
-
-                        model.append({
                                          text: qsTr("Windowed"),
                                          val: StreamingPreferences.WM_WINDOWED
                                      })
