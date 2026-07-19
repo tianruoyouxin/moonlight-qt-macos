@@ -56,7 +56,7 @@ echo "  ✅ 编译成功: $APP_PATH"
 
 # 步骤 5: macdeployqt 注入框架
 echo "=== [5/6] macdeployqt 注入 Qt 框架 ==="
-"$MACDEPLOYQT" "$APP_PATH"
+"$MACDEPLOYQT" "$APP_PATH" -qmldir="$PROJECT_DIR/app"
 
 # 步骤 6: 生成 DMG
 echo "=== [6/6] 创建 DMG ==="
